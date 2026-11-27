@@ -9,10 +9,10 @@ function fig = interface_reconnaissance()
 %   Fichiers dans cache/ :
 %     index_base.mat    l'index des 100 morceaux (suffit pour identifier)
 %     base.mat          titres, artistes, genres (facultatif)
-%     signaux_base.mat  les signaux à 8 kHz (hors git) : pour prendre un extrait
-%                       de la base, ou reconstruire l'index si on change N, F...
+%     signaux_base.mat  les signaux à 8 kHz (non fourni, 184 Mo) : pour prendre
+%                       un extrait de la base, ou reconstruire l'index si on change N, F...
 %
-%   Écrite dans un .m plutôt qu'un .mlapp, qui est binaire et illisible dans git.
+%   Écrite dans un .m plutôt qu'un .mlapp, qui est binaire et illisible hors de MATLAB.
 
 %% Chargement des données
 racine = fileparts(fileparts(mfilename('fullpath')));

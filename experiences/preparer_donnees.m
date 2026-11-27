@@ -7,7 +7,7 @@
 %     cache/signaux_base.mat, signaux_hors.mat signaux prétraités à 8 kHz
 %     cache/index_base.mat                     index inversé des 100 morceaux
 %     resultats/morceaux_a_enregistrer.csv     morceaux à jouer en salle (B)
-%     data/a_enregistrer/                      copie de ces fichiers, pour le Drive
+%     data/a_enregistrer/                      copie de ces fichiers, à jouer en salle
 
 clear;
 racine = fileparts(fileparts(mfilename('fullpath')));
