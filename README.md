@@ -139,6 +139,8 @@ Les paramètres retenus et leur justification sont dans [resultats/parametres_fi
 
 Prérequis : `fma_small` et `fma_metadata` dézippés dans `data/`. Sur Mac, `unzip` échoue sur ces archives : utiliser `bsdtar -xf fma_small.zip`.
 
+Pour éviter de télécharger `fma_metadata.zip` (342 Mo), dézipper `data/envoi/tracks_fma_small.zip` (2,3 Mo) dans `data/` : on obtient `data/fma_metadata/tracks.csv`, réduit aux 8 000 morceaux de `fma_small`, au même format que l'original et suffisant pour tout le code.
+
 ---
 
 ## Installation et pièges connus
