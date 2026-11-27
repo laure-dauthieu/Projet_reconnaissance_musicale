@@ -4,47 +4,47 @@
 \label{sec-theorie}
 % ---------------------------------------------------------------------
 
-Nous gardons la numérotation de l'énoncé : les équations (1) à (8) et les propriétés (1)
-(translation) et (2) (filtrage) y renvoient directement. Nos propres équations sont
-numérotées à partir de (9).
+Nous gardons la numérotation de l'énoncé : équations (1) à (8), propriétés (1) (translation)
+et (2) (filtrage). Nos propres équations commencent à (9).
 
 \subsection{Prétraitement et théorème de Shannon (Q1)}
 \label{sec-shannon}
 
-Le signal est ramené en mono (moyenne des canaux) puis rééchantillonné à
+Le signal est passé en mono (moyenne des canaux) puis rééchantillonné à
 $\Fe = \qty{8}{\kilo\hertz}$.
 
-\paragraph{Ce qu'impose Shannon.} Un signal échantillonné à $\Fe$ n'est représenté sans
-ambiguïté que s'il ne contient aucune composante au-delà de $\Fe/2$ : une sinusoïde de
-fréquence $f_0 \in\, ]\Fe/2, \Fe[$ donne les mêmes échantillons qu'une sinusoïde de
-fréquence $\Fe - f_0$. Choisir $\Fe = \qty{8}{\kilo\hertz}$, c'est décider que seule la bande
-$[0, \qty{4}{\kilo\hertz}]$ servira, et éliminer tout ce qui est au-dessus \emph{avant} de
-décimer. Garder un échantillon sur $k$ sans filtrer replierait la bande
-\qtyrange{4}{22}{\kilo\hertz} en faux pics, différents dans la référence (aigus intacts) et
-dans la requête (aigus coupés par le canal ou le MP3) : \texttt{resample} applique donc un
-filtre anti-repliement avant de décimer.
+\paragraph{Ce qu'impose Shannon.} Le théorème de Shannon-Nyquist demande $\Fe \ge 2f_m$, où
+$f_m$ est la plus haute fréquence du signal~\cite{coursTFD}. Échantillonner périodise le
+spectre tous les $\Fe$ : si les copies se chevauchent, une sinusoïde à
+$f_0 \in\, ]\Fe/2, \Fe[$ donne les mêmes échantillons qu'une sinusoïde à $\Fe - f_0$ (repliement).
+Choisir $\Fe = \qty{8}{\kilo\hertz}$, c'est donc décider de n'utiliser que la bande
+$[0, \qty{4}{\kilo\hertz}]$, et couper le reste \emph{avant} de décimer, comme le filtre
+anti-repliement placé devant le CAN. Sans lui, la bande \qtyrange{4}{22}{\kilo\hertz} se
+replierait en faux pics, présents dans la référence (aigus intacts) mais pas dans la requête
+(aigus coupés par le canal ou le MP3). C'est pourquoi nous utilisons \texttt{resample}, qui
+filtre avant de décimer.
 
-\paragraph{Pourquoi la bande \qtyrange{0}{4}{\kilo\hertz} suffit.} L'identité d'un morceau
-tient à sa mélodie, à son harmonie et à son rythme, donc aux fondamentales et aux premiers
-harmoniques. Celles des voix et de presque tous les instruments mélodiques restent sous
-\qty{2}{\kilo\hertz} (la plus aiguë du piano vaut \qty{4186}{\hertz}). L'essentiel de
-l'énergie, donc les pics les plus stables, est dans cette zone ; la bande téléphonique
-(\qtyrange{300}{3400}{\hertz}) repose sur le même constat.
+\paragraph{Pourquoi \qtyrange{0}{4}{\kilo\hertz} suffit.} Ce qui fait un morceau, c'est sa
+mélodie, son harmonie et son rythme, donc les fondamentales et les premiers harmoniques.
+Pour les voix et presque tous les instruments, elles restent sous \qty{2}{\kilo\hertz} (la
+note la plus aiguë du piano est à \qty{4186}{\hertz}). C'est là qu'est l'essentiel de
+l'énergie, donc les pics les plus stables. La bande téléphonique
+(\qtyrange{300}{3400}{\hertz}) repose sur la même idée.
 
 \paragraph{Ce que l'on perd.} On perd la « brillance » : harmoniques élevés, cymbales,
-sifflantes. C'est acceptable \emph{ici} pour trois raisons : ce contenu est peu énergétique,
-donc il porte peu de pics, et fragiles ; c'est celui que le canal détruit en premier
-(haut-parleur coupant vers \qty{3.4}{\kilo\hertz}, absorption croissante avec la fréquence,
-MP3 à bas débit), si bien qu'une empreinte fondée sur lui serait présente dans la référence
-et absente de la requête ; enfin, le nombre d'échantillons est divisé par
-\num{5.5}, et le coût de la TFCT par environ 7 à résolution temporelle égale.
+sifflantes. Ce n'est pas gênant ici : ce contenu a peu d'énergie, donc peu de pics, et
+fragiles ; c'est aussi lui que le canal détruit en premier (haut-parleur, absorption de la
+salle, MP3 à bas débit), si bien qu'une empreinte basée dessus serait dans la référence mais
+pas dans la requête. Enfin, on a \num{5.5} fois moins d'échantillons, et la TFCT coûte environ
+7 fois moins cher à résolution temporelle égale.
 
 \subsection{Transformée de Fourier à court terme et compromis temps-fréquence (Q2)}
 \label{sec-tfct}
 
-Le contenu musical évolue en permanence : une TFD calculée sur tout le morceau
-mélangerait toutes les notes et ne dirait rien de leur succession. On calcule donc la
-transformée de Fourier à court terme et le spectrogramme en décibels
+La musique n'est pas stationnaire : une TFD sur tout le morceau mélangerait toutes les notes.
+On la découpe donc en trames assez courtes pour y être \emph{localement} stationnaire, ce qui
+est l'origine du spectrogramme~\cite{coursAleatoires}. On calcule la transformée de Fourier
+à court terme et le spectrogramme en décibels
 \begin{equation}
   X[m,k] = \sum_{n=0}^{N-1} x[n+mH]\, w[n]\, e^{-j2\pi kn/\Nfft},
   \qquad
@@ -55,22 +55,24 @@ avec une fenêtre de Hann périodique, $H = N/2$ et $\Nfft = N$. La trame $m$ et
 correspondent à $t_m = mH/\Fe$ et $f_k = k\Fe/\Nfft$.
 
 \paragraph{Résolutions.} La résolution temporelle est la durée de la fenêtre,
-$\Tw = N/\Fe$. La résolution fréquentielle est la largeur à \qty{-3}{\decibel} du lobe
-principal de la fenêtre, $\Delta f = \kw\,\Fe/N$, où $\kw$ ne dépend que de la forme de la
-fenêtre. L'énoncé donne $\kw = \num{1.30}$, qui est la valeur de la fenêtre de
-\emph{Hamming} ; pour la fenêtre de \emph{Hann} que nous utilisons, $\kw = \num{1.44}$
-\cite{harris1978}. Le produit
+$\Tw = N/\Fe$. Le pas des canaux est $\Fe/N$, mais le pouvoir de séparation est fixé par la
+largeur du lobe principal de la fenêtre : couper le signal dans le temps étale chaque raie,
+c'est la fuite spectrale~\cite{coursTFD}. La fenêtre de Hann a des lobes secondaires à
+\qty{-32}{\decibel} (contre \qty{-13}{\decibel} pour la fenêtre rectangulaire), au prix d'un
+lobe principal deux fois plus large. Nous prenons sa largeur à \qty{-3}{\decibel},
+$\Delta f = \kw\,\Fe/N$. L'énoncé donne $\kw = \num{1.30}$, valeur de la fenêtre de
+\emph{Hamming} ; pour la fenêtre de \emph{Hann}, $\kw = \num{1.44}$~\cite{harris1978}. Le produit
 \begin{equation}
   \Delta f \cdot \Tw = \kw
 \end{equation}
-ne dépend pas de $N$ : toute précision gagnée en fréquence est perdue en temps, et
-inversement. Monter d'un demi-ton multiplie la fréquence par $2^{1/12}$ ; deux notes voisines
-sont séparées si leur écart $f\,(2^{1/12}-1)$ dépasse $\Delta f$, donc au-dessus de
+ne dépend pas de $N$ : ce qu'on gagne en fréquence, on le perd en temps. Un demi-ton
+multiplie la fréquence par $2^{1/12}$ ; deux notes voisines sont séparées si leur écart
+$f\,(2^{1/12}-1)$ dépasse $\Delta f$, c'est-à-dire au-dessus de
 \begin{equation}
   f_{\min} = \frac{\Delta f}{2^{1/12}-1} \approx \num{16.8}\,\Delta f .
 \end{equation}
-Le nombre de trames par seconde vaut $\Fe/H = 2\Fe/N$. Le \cref{tab-resolutions} donne
-ces grandeurs pour les quatre valeurs de $N$ demandées.
+Il y a $\Fe/H = 2\Fe/N$ trames par seconde. Le \cref{tab-resolutions} donne ces valeurs pour
+les quatre $N$ demandés.
 
 \begin{table}[h]
   \centering\small
@@ -90,36 +92,38 @@ ces grandeurs pour les quatre valeurs de $N$ demandées.
   \end{tabular}
 \end{table}
 
-\paragraph{Choix de $N = 1024$.} C'est le plus petit $N$ qui sépare les demi-tons sur tout
-le registre mélodique : avec $\Delta f \approx \qty{11}{\hertz}$, dès \qty{190}{\hertz}, contre
-\qty{380}{\hertz} pour $N = 512$, où les notes graves voisines se fondraient dans un même lobe.
-Un $N$ plus grand n'apporte rien de musical et coûte deux fois : à $N = 2048$, une trame de
-\qty{256}{\milli\second} mélangerait souvent deux notes successives (une note dure
-typiquement 100 à \qty{500}{\milli\second}), et le nombre $\Nt$ de valeurs de $\dm$, donc le
-nombre de clés $M$, serait divisé par deux. Son seul avantage, étendre la propriété (2) à
-des réponses impulsionnelles plus longues (\cref{sec-proprietes}), ne compense pas.
+\paragraph{Choix de $N = 1024$.} C'est le plus petit $N$ qui sépare les demi-tons sur tout le
+registre mélodique : dès \qty{190}{\hertz}, contre \qty{380}{\hertz} pour $N = 512$, où les
+notes graves voisines se confondraient. Plus grand, $N$ n'apporterait rien et coûterait
+doublement : à $N = 2048$, une trame de \qty{256}{\milli\second} mélangerait souvent deux
+notes (une note dure en général 100 à \qty{500}{\milli\second}), et le nombre $\Nt$ de
+valeurs de $\dm$, donc le nombre de clés $M$, serait divisé par deux.
 
 \paragraph{Choix de $H = N/2$ et de $\Nfft = N$.} Avec $H = N/2$, les fenêtres de Hann
-périodiques successives ont une somme constante ($w[n] + w[n + N/2] = 1$) : chaque
-échantillon pèse autant, et aucun événement bref ne tombe entre deux trames. Prendre
-$\Nfft > N$ interpolerait le spectre sans améliorer $\Delta f$ : on multiplierait les canaux,
-donc les clés possibles, sans information nouvelle, et les pics passeraient plus facilement
-d'un canal au voisin.
+successives ont une somme constante ($w[n] + w[n + N/2] = 1$) : chaque échantillon compte
+autant, et aucun événement bref ne passe entre deux trames. Prendre $\Nfft > N$, c'est du
+\emph{zero-padding} : il interpole le spectre sans améliorer $\Delta f$, que seule la durée
+d'observation fixe~\cite{coursTFD}. On aurait plus de canaux et de clés possibles, mais aucune
+information en plus, et des pics qui passeraient plus facilement d'un canal à l'autre. Enfin,
+$N = 1024$ est une puissance de 2 : chaque trame coûte $\frac{N}{2}\log_2 N \approx \num{5120}$
+multiplications par FFT, contre $N^2 \approx 10^6$ pour la TFD directe.
 
 \subsection{Les deux propriétés qui fondent la méthode}
 \label{sec-proprietes}
 
 \paragraph{Propriété (1) : un décalage translate le spectrogramme.} Si
-$y[n] = x[n - m_0H]$ avec $m_0$ entier, alors $X_y[m,k] = X_x[m-m_0,k]$ exactement, phase
-comprise (\cref{sec-demo-translation}) : le spectrogramme est translaté de $m_0$ trames,
-ce qui permet de retrouver la position de l'extrait (\cref{sec-decision}). Pour un décalage
-quelconque, les trames de $y$ tombent \emph{entre} celles de $x$, à au plus $H/2 = N/4$
-échantillons. Dans un passage stable, les pics restent en place ; près d'une attaque, un pic
-peut passer d'une trame à sa voisine. Les votes du bon morceau se répartissent alors sur
-deux cases de $\delta$, et une paire dont un seul pic a migré perd sa clé.
+$y[n] = x[n - m_0H]$ avec $m_0$ entier, alors $X_y[m,k] = X_x[m-m_0,k]$ exactement
+(\cref{sec-demo-translation}) : le spectrogramme est décalé de $m_0$ trames, ce qui permet de
+retrouver où se trouve l'extrait (\cref{sec-decision}). Pour un décalage quelconque, les
+trames de $y$ tombent \emph{entre} celles de $x$, à au plus $H/2 = N/4$ échantillons. Dans un
+passage stable, les pics ne bougent pas ; près d'une attaque, un pic peut passer à la trame
+voisine. Les votes du bon morceau se répartissent alors sur deux cases de $\delta$, et une
+paire dont un seul pic a bougé perd sa clé.
 
-\paragraph{Propriété (2) : un filtrage court ajoute un biais qui ne dépend que de la
-fréquence.} Si $y = \alpha\,(h * x)$ avec $h$ causal de longueur $L_h$, on montre
+\paragraph{Propriété (2) : un filtrage court ajoute un décalage qui ne dépend que de la
+fréquence.} Une convolution dans le temps devient un produit en fréquence,
+$Y(f) = H(f)\,X(f)$~\cite{coursFiltres}. Sur une trame finie, ce n'est vrai
+qu'approximativement : si $y = \alpha\,(h * x)$ avec $h$ causal de longueur $L_h$, on montre
 (\cref{sec-demo-filtrage}) que
 \begin{equation}
   X_y[m,k] = \alpha\,\hhat(f_k)\, X_x[m,k] + \varepsilon[m,k],
@@ -127,40 +131,41 @@ fréquence.} Si $y = \alpha\,(h * x)$ avec $h$ causal de longueur $L_h$, on mont
   \hhat(f_k) = \sum_{l=0}^{L_h-1} h[l]\, e^{-j2\pi f_k l/\Fe},
   \label{eq-filtrage}
 \end{equation}
-où l'erreur relative $|\varepsilon|/|X_x|$ est d'ordre $L_h/N$ : elle vient de ce que la
-fenêtre ne voit pas exactement le même segment de $x$ pour chaque retard de $h$, et elle
-reste petite parce que la fenêtre de Hann est continue à ses bords (une fenêtre
-rectangulaire donnerait une erreur d'ordre 1). Si $L_h \ll N$, le module au carré puis le
-logarithme donnent la relation (3) de l'énoncé :
+où $\hhat(f_k)$ est $H(z)$ pris sur le cercle unité, en $z = e^{j2\pi f_k/\Fe}$, avec une
+erreur relative $|\varepsilon|/|X_x|$ de l'ordre de $L_h/N$. Elle vient de ce que
+la fenêtre ne voit pas tout à fait le même morceau de $x$ pour chaque retard de $h$ ; elle
+reste petite parce que la fenêtre de Hann s'annule à ses bords (une fenêtre rectangulaire
+donnerait une erreur d'ordre 1). Si $L_h \ll N$, en passant au module au carré puis au
+logarithme, on obtient la relation (3) de l'énoncé :
 \begin{equation}
   S_{y,\mathrm{dB}}[m,k] \approx S_{x,\mathrm{dB}}[m,k] + g(k),
   \qquad g(k) = 20\log_{10}\alpha + 20\log_{10}|\hhat(f_k)| .
   \tag{3}
 \end{equation}
-Dans le spectrogramme en décibels, le gain et le filtrage de toute la chaîne se réduisent à
-un décalage vertical qui ne dépend que de la fréquence. On ne garde que le module : la
-phase dépend de $t_0$, inconnu.
+En décibels, le gain et le filtrage de toute la chaîne deviennent un simple décalage
+vertical, qui ne dépend que de la fréquence. On ne garde que le module, car la phase dépend
+de $t_0$, inconnu.
 
-\paragraph{Vérification expérimentale (Q2).} Si (3) est vraie, $S_{y,\mathrm{dB}} -
-S_{x,\mathrm{dB}}$ tracé en fonction de $k$ donne la même courbe $g(k)$ pour toutes les
-trames. La \cref{fig-filtrage} le confirme sur un extrait Rock de \qty{10}{\second} filtré
-par un Butterworth \qtyrange{300}{3400}{\hertz} d'ordre 4, causal comme un vrai
-haut-parleur ($L_h$ de quelques millisecondes, $\ll N$). Les 5 trames se superposent et
-suivent $20\log_{10}|\hhat|$ dans la bande et sur les flancs : sur les 155 trames, l'écart-type
-entre trames vaut \qty{0.07}{\decibel} (médiane de \qtyrange{400}{3000}{\hertz}). Les rares
-pointes tombent sur des canaux presque vides, où la différence de deux petites valeurs en
-décibels est imprécise. Après une réverbération de $T_{60} = \qty{1}{\second}$
-($L_h \gg N$), la dispersion atteint au contraire \qty{7.6}{\decibel} à toutes les fréquences
-(panneau b) : (3) ne tient plus.
+\paragraph{Vérification expérimentale (Q2).} Si (3) est vraie, la courbe
+$S_{y,\mathrm{dB}} - S_{x,\mathrm{dB}}$ en fonction de $k$ est la même pour toutes les trames.
+C'est ce qu'on observe (\cref{fig-filtrage}) sur \qty{10}{\second} de Rock filtrés par un
+Butterworth \qtyrange{300}{3400}{\hertz} d'ordre 4 : un filtre RII causal, comme un vrai
+haut-parleur, stable (pôles dans le cercle unité) et dont la réponse impulsionnelle décroît
+en quelques millisecondes ($L_h \ll N$). Les 5 trames se superposent et suivent
+$20\log_{10}|\hhat|$ : sur les 155 trames, l'écart-type entre trames vaut
+\qty{0.07}{\decibel} (médiane de \qtyrange{400}{3000}{\hertz}). Les quelques pointes
+tombent sur des canaux presque vides, où la différence de deux petites valeurs en décibels
+est imprécise. Avec une réverbération de $T_{60} = \qty{1}{\second}$ ($L_h \gg N$), l'écart
+monte à \qty{7.6}{\decibel} à toutes les fréquences (panneau b) : (3) ne tient plus.
 
 \begin{figure}[t]
   \centering
   \inclurefig[0.75\linewidth]{difference_spectres_passe_bande}{$S_{y,\mathrm{dB}} - S_{x,\mathrm{dB}}$ en fonction de k pour plusieurs trames, passe-bande 300-3400 Hz}
   \caption{Vérification de la propriété (2). (a)~$S_{y,\mathrm{dB}} - S_{x,\mathrm{dB}}$ pour
   5 trames d'un morceau Rock filtré par un passe-bande \qtyrange{300}{3400}{\hertz} ; en
-  tirets, $20\log_{10}|\hhat(f)|$. Les courbes se confondent : le filtrage n'ajoute qu'un biais
-  $g(k)$ indépendant de la trame. (b)~Écart-type entre les 155 trames : quasi nul pour le
-  passe-bande (médiane \qty{0.07}{\decibel}), environ \qty{8}{\decibel} pour une
+  tirets, $20\log_{10}|\hhat(f)|$. Les courbes se confondent : le filtrage n'ajoute qu'un
+  décalage $g(k)$ qui ne dépend pas de la trame. (b)~Écart-type entre les 155 trames : quasi
+  nul pour le passe-bande (médiane \qty{0.07}{\decibel}), environ \qty{8}{\decibel} pour une
   réverbération de $T_{60} = \qty{1}{\second}$, pour laquelle $L_h \gg N$.}
   \label{fig-filtrage}
 \end{figure}
@@ -168,43 +173,45 @@ décibels est imprécise. Après une réverbération de $T_{60} = \qty{1}{\secon
 \subsection{Invariance des maxima locaux et condition (5)}
 \label{sec-maxima}
 
-\paragraph{Invariance au gain.} Si $y = \alpha x$, alors $S_y = \alpha^2 S_x$ : une fonction
-strictement croissante conserve l'ordre des valeurs, donc les positions des maxima locaux
-sont \emph{rigoureusement} identiques (\cref{sec-demo-maxima}). On ne garde que ces
-positions, jamais les amplitudes. Le seuil doit respecter la même invariance : un seuil
-local (médiane de $\SdB$ dans la bande, plus une marge) se décale avec les pics, et un quota
-de pics par bande ne dépend que du classement des valeurs ; un seuil global en décibels ferait
-apparaître ou disparaître des pics avec le volume. Le seuil local élimine aussi les plateaux
-du silence numérique, où la constante $\varepsilon$ de (2) rend toutes les valeurs égales.
+\paragraph{Invariance au gain.} Si $y = \alpha x$, alors $S_y = \alpha^2 S_x$ : multiplier
+par une constante positive ne change pas l'ordre des valeurs, donc les maxima locaux restent
+\emph{exactement} aux mêmes endroits (\cref{sec-demo-maxima}). On ne garde donc que leurs
+positions, jamais leurs amplitudes. Le seuil doit avoir la même propriété. Un seuil local
+(médiane de $\SdB$ dans la bande, plus une marge) suit le volume, et un quota de pics par
+bande ne dépend que du classement des valeurs. Un seuil fixe en décibels, lui, ferait
+apparaître ou disparaître des pics selon le volume. Le seuil local élimine aussi le silence
+numérique, où la constante $\varepsilon$ de (2) rend toutes les valeurs égales.
 
 \paragraph{Invariance au filtrage : la condition (5).} Soit $\mu > 0$ l'avance en décibels
-d'un pic sur son concurrent le plus fort dans son voisinage $V$, et
-$\Delta g(V) = \max_{|k'-k_0| \le \kv} |g(k') - g(k_0)|$ la variation du biais sur la largeur
-du voisinage. D'après (3), l'avance du pic après filtrage reste supérieure à
+d'un pic sur son plus fort voisin dans $V$, et
+$\Delta g(V) = \max_{|k'-k_0| \le \kv} |g(k') - g(k_0)|$ la variation du décalage $g$ sur la
+largeur du voisinage. D'après (3), après filtrage le pic garde une avance d'au moins
 $\mu - \Delta g(V)$ (\cref{sec-demo-maxima}), d'où
 \begin{equation}
   \Delta g(V) < \mu \quad \Longrightarrow \quad \text{le pic survit au filtrage.}
   \tag{5}
 \end{equation}
-Pour un gain seul, $\Delta g = 0$ et la condition est toujours remplie. Pour un filtre de
-pente $|g'|$ dB par canal, $\Delta g(V) \approx |g'|\,\kv$ : seule la demi-largeur
-fréquentielle $\kv$ du voisinage compte. Un voisinage étroit en fréquence rend donc les pics
-robustes au filtrage, mais en produit beaucoup, dont certains peu dominants ($\mu$ faible).
-Pour le passe-bande \qtyrange{300}{3400}{\hertz}, $g$ est presque plat dans la bande et seuls
-les pics proches des fréquences de coupure sont menacés.
+Pour un simple gain, $\Delta g = 0$ et la condition est toujours vraie. Pour un filtre de
+pente $|g'|$ dB par canal, $\Delta g(V) \approx |g'|\,\kv$ : seule la demi-largeur $\kv$ du
+voisinage en fréquence compte. Un voisinage étroit en fréquence rend donc les pics robustes
+au filtrage, mais en donne beaucoup, dont certains peu dominants ($\mu$ faible). Pour le
+passe-bande \qtyrange{300}{3400}{\hertz}, $g$ est presque plat dans la bande : seuls les pics
+proches des fréquences de coupure sont menacés.
 
 \subsection{Limites des deux propriétés}
 \label{sec-limites}
 
-\paragraph{Réverbération.} Une réverbération de temps $T_{60}$ décroît de
-\qty{20}{\decibel} en $T_{60}/3$ : sa longueur utile est $L_h \approx T_{60}\Fe/3$, soit
-environ 800 échantillons pour $T_{60} = \qty{0.3}{\second}$ (comparable à $N$ : cas limite) et
-\num{2700} pour $T_{60} = \qty{1}{\second}$. La propriété (2) ne tient plus. Mieux vaut y voir
-un \emph{bruit additif produit par le signal lui-même} : la queue d'une note recouvre les
-trames suivantes, comble les creux, efface les pics des notes brèves et ne laisse survivre
-que ceux des notes tenues.
+\paragraph{Réverbération.} Une salle se comporte comme le filtre « écho » du
+cours~\cite{coursFiltres} : sa réponse impulsionnelle est une suite d'échos qui s'éteignent
+lentement. Avec un temps $T_{60}$, elle perd \qty{20}{\decibel} en $T_{60}/3$ : sa longueur
+utile est $L_h \approx T_{60}\Fe/3$, soit environ 800 échantillons
+pour $T_{60} = \qty{0.3}{\second}$ (du même ordre que $N$ : cas limite) et \num{2700} pour
+$T_{60} = \qty{1}{\second}$. La propriété (2) ne tient plus. Il vaut mieux y voir un
+\emph{bruit produit par le signal lui-même} : la queue d'une note déborde sur les trames
+suivantes, comble les creux et efface les pics des notes brèves ; seuls ceux des notes tenues
+survivent.
 
 \paragraph{Décalage non entier, tempo et hauteur.} La propriété (1) n'est exacte que pour un
 décalage multiple de $H$. Ni (1) ni (2) ne couvrent un changement de tempo, qui modifie les
-écarts $\dm$, ni un changement de hauteur, qui change les canaux $k$ : la méthode n'y est pas
-invariante.
+écarts $\dm$, ni un changement de hauteur, qui déplace les canaux $k$ : la méthode n'y est
+pas invariante.

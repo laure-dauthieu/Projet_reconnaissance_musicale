@@ -4,24 +4,23 @@
 \label{sec-intro}
 % ---------------------------------------------------------------------
 
-Reconnaître un morceau à partir de quelques secondes captées par un téléphone, dans un
-bar bruyant, à un instant quelconque du morceau, demande une représentation du signal
-qui concilie deux exigences opposées. Elle doit être \emph{robuste} : insensible au
-volume, au haut-parleur, à la salle, au microphone, au codage MP3, au bruit ambiant et à
-la position de l'extrait. Elle doit aussi être \emph{spécifique} : deux morceaux différents
-ne doivent presque jamais produire la même empreinte.
+Pour reconnaître un morceau à partir de quelques secondes enregistrées par un téléphone dans
+un bar bruyant, il faut une représentation du signal qui soit à la fois \emph{robuste} et
+\emph{spécifique}. Robuste : elle ne doit changer ni avec le volume, ni avec le haut-parleur,
+la salle, le micro, le MP3 ou le bruit, ni avec l'endroit du morceau où l'on tombe.
+Spécifique : deux morceaux différents ne doivent presque jamais donner la même empreinte.
 
-Haitsma et Kalker~\cite{haitsma2002} codent, trame après trame, le signe des différences
-d'énergie entre 33 bandes voisines ; Wang~\cite{wang2003}, à l'origine de Shazam, ne garde
-que les maxima locaux du spectrogramme, une \emph{carte de constellation}, et forme des clés à
-partir de \emph{paires} de pics, l'instant absolu étant rangé à part : une requête vote pour
-un décalage temporel, et le bon morceau se signale par une accumulation de votes sur un seul
-décalage. Les deux méthodes ne retiennent que des comparaisons \emph{relatives} entre valeurs
-voisines du plan temps-fréquence, qui survivent au gain et au filtrage.
+Haitsma et Kalker~\cite{haitsma2002} codent, trame par trame, le signe des différences
+d'énergie entre 33 bandes voisines. Wang~\cite{wang2003}, à l'origine de Shazam, ne garde que
+les maxima locaux du spectrogramme (la \emph{carte de constellation}) et forme des clés avec
+des \emph{paires} de pics. L'instant de chaque paire est rangé à part : chaque clé retrouvée
+vote pour un décalage, et le bon morceau se reconnaît à un grand nombre de votes sur le même
+décalage. Les deux méthodes ne gardent que des comparaisons entre valeurs voisines, qui
+résistent au gain et au filtrage.
 
-Nous avons suivi la méthode de Wang, implémentée sous MATLAB et évaluée sur 100 morceaux de
-la base libre FMA~\cite{fma2017}. Au-delà d'une chaîne qui fonctionne, nous avons cherché à
-\emph{prédire} les performances (score du bon morceau, plancher du seuil, effet de chaque
-dégradation sur les pics) puis à confronter ces prédictions à la mesure, sur des dégradations
-simulées et sur des enregistrements réels. Les notations sont celles de l'énoncé
+Nous avons suivi la méthode de Wang, en MATLAB, sur 100 morceaux de la base libre
+FMA~\cite{fma2017}. Nous avons voulu non seulement une chaîne qui marche, mais aussi
+\emph{prévoir} ses performances (score du bon morceau, seuil minimal, effet de chaque
+dégradation sur les pics), puis comparer ces prévisions aux mesures, sur des dégradations
+simulées et sur de vrais enregistrements. Les notations sont celles de l'énoncé
 (\cref{sec-notations}).

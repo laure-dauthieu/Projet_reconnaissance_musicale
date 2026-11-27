@@ -4,19 +4,18 @@
 \label{sec-modelisation}
 % ---------------------------------------------------------------------
 
-Entre le fichier d'origine $x(t)$ et l'extrait capté $y(t)$ s'intercalent un haut-parleur,
-une salle, un microphone, un codec et du bruit ambiant. L'énoncé les résume par
+Entre le fichier d'origine $x(t)$ et l'extrait capté $y(t)$, il y a un haut-parleur, une
+salle, un micro, un codec et du bruit. L'énoncé résume cette chaîne par
 \begin{equation}
   y(t) = \alpha\,(h * x)(t - t_0) + b(t),
   \tag{1}\label{eq-modele}
 \end{equation}
-auquel s'ajoute le codage perceptuel, qui n'est pas linéaire et ne s'écrit pas sous cette
-forme. Le gain $\alpha > 0$ (volume, distance, micro) est constant à l'échelle d'un extrait ;
-la réponse impulsionnelle $h$ de la chaîne haut-parleur $\to$ salle $\to$ micro colore le
-spectre par sa partie courte et étale le signal dans le temps par sa partie longue
-(réverbération) ; le décalage $t_0$ est inconnu ; le bruit $b(t)$, indépendant de $x$, va du
-souffle blanc au brouhaha coloré et non stationnaire. Chaque terme appelle une invariance
-précise de l'empreinte (\cref{tab-modele}).
+à quoi s'ajoute le codage MP3, qui n'est pas linéaire. Le gain $\alpha > 0$ (volume,
+distance) est constant sur un extrait. La réponse impulsionnelle $h$ colore le spectre par
+sa partie courte et étale le son dans le temps par sa partie longue (réverbération). Le
+décalage $t_0$ est inconnu. Le bruit $b(t)$, indépendant de $x$, va du souffle blanc au
+brouhaha d'une cafétéria. Chaque terme demande une invariance de l'empreinte
+(\cref{tab-modele}).
 
 \begin{table}[h]
   \centering\small
@@ -44,8 +43,8 @@ précise de l'empreinte (\cref{tab-modele}).
   \end{tabularx}
 \end{table}
 
-Les deux exigences sont antagonistes : une empreinte riche (beaucoup de pics, clés fines)
-est spécifique mais fragile, une empreinte pauvre est robuste mais confond les morceaux.
-Toute la conception (\cref{sec-conception}) consiste à quantifier ce compromis : la
-robustesse par la probabilité $p$ qu'un pic survive, la spécificité par le nombre de clés
-possibles $M$ et par le nombre d'appariements fortuits qu'il entraîne.
+Robustesse et spécificité tirent en sens inverse : une empreinte riche (beaucoup de pics,
+clés fines) distingue bien les morceaux mais casse facilement ; une empreinte pauvre résiste
+mais confond les morceaux. Toute la conception (\cref{sec-conception}) consiste à chiffrer ce
+compromis : la robustesse par la probabilité $p$ qu'un pic survive, la spécificité par le
+nombre $M$ de clés possibles et le nombre d'appariements dus au hasard.
