@@ -4,7 +4,7 @@ Projet OBL-4101 : reconnaissance musicale par empreintes audio.
 **Rendu : vendredi 27 novembre 2026** (repoussé, initialement le 20). On vise un dépôt vendredi à **12 h** (tout retard coûte 5 points).
 
 - **A = Alessandro** : chaîne MATLAB, base, évaluation, mesures, enregistrements réels (B2 et B3 repris), livraison.
-- **B = Laure** : théorie, rapport, vidéo, **interface de paramétrage** (B6).
+- **B = Laure** : théorie, rédaction complète et harmonisation du rapport, vidéo, **interface de paramétrage** (B6), revue et finition de tout le code (commentaires, lisibilité, une démo et un test par fonction).
 
 **État au mardi 17 au soir** : A0 à A4 sont faits (branche `a/chaine`). Les fonctions de dégradation de B2 ont été codées et testées avec A2 : B2 se réduit à la figure Q2. Résultats et figures : `resultats/notes_resultats.md`.
 
