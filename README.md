@@ -133,6 +133,10 @@ L'interface n'a besoin que de `cache/index_base.mat` (sur git) pour identifier e
 
 Les paramètres retenus et leur justification sont dans [resultats/parametres_finaux.md](resultats/parametres_finaux.md) ; les chiffres et interprétations de chaque figure dans [resultats/notes_resultats.md](resultats/notes_resultats.md).
 
+### Tester avec nos morceaux
+
+`liste_morceaux_liens.csv` donne, pour chacun des 200 morceaux (100 de la base, 100 hors base pour les requêtes négatives), son chemin dans l'archive officielle FMA : <https://os.unil.cloud.switch.ch/fma/fma_small.zip> (7,2 Go). Par exemple, le morceau 105674 est `fma_small/105/105674.mp3`. Pour tester sans tout recalculer : lancer `interface_reconnaissance`, cliquer sur « Fichier audio… », puis ouvrir l'un de ces MP3 (ou un extrait joué au micro). L'index de la base (`cache/index_base.mat`) est fourni dans le dossier.
+
 Prérequis : `fma_small` et `fma_metadata` dézippés dans `data/`. Sur Mac, `unzip` échoue sur ces archives : utiliser `bsdtar -xf fma_small.zip`.
 
 ---
@@ -147,7 +151,7 @@ Prérequis : `fma_small` et `fma_metadata` dézippés dans `data/`. Sur Mac, `un
   ```
 
 - **MP3** : `audiowrite` ne sait pas écrire de MP3. Installer ffmpeg (`brew install ffmpeg`). MATLAB lancé depuis le Dock ne voit pas le PATH du terminal : on met le chemin complet dans `P.ffmpeg`.
-- **Données** : `fma_small.zip` et `fma_metadata.zip`, liens dans le README de <https://github.com/mdeff/fma>, à dézipper dans `data/`.
+- **Données** : `fma_small.zip` et `fma_metadata.zip`, <https://os.unil.cloud.switch.ch/fma/fma_small.zip> et <https://os.unil.cloud.switch.ch/fma/fma_metadata.zip>, à dézipper dans `data/`.
 - **`ismember`** ne renvoie qu'une occurrence par clé, alors qu'il les faut toutes : on passe par les clés uniques de l'index avec leur début et leur nombre d'entrées.
 - **Fenêtre de Hann** : κw ≈ 1,44 (l'énoncé donne 1,30, qui vaut pour Hamming), d'où Δf ≈ 11,25 Hz pour N = 1 024.
 
