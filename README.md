@@ -18,7 +18,7 @@ Les deux phases utilisent **exactement** les mêmes fonctions d'extraction.
 
 **Le plan est dans [PLAN.md](PLAN.md)** : ce que le sujet demande, répartition, tâches cochables, planning, liste de contrôle avant dépôt.
 
-| | **A — Alessandro** | **B — Laure** |
+| | **A — Alessandro Di Gallo Clauss** | **B — Laure Dauthieu** |
 |---|---|---|
 | Rôle | Chaîne MATLAB, base, dégradations, évaluation, mesures, enregistrements réels | Théorie, rédaction et mise en forme du rapport, vidéo, interface de paramétrage, revue et finition de tout le code |
 | Dossiers | `src/`, `eval/`, `experiences/`, `utils/`, `tests/`, `figures/`, `resultats/` | `rapport/`, `video/`, `interface/`, et relecture de tous les dossiers de code |
