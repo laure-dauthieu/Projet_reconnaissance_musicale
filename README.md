@@ -22,6 +22,7 @@ Les deux phases utilisent **exactement** les mêmes fonctions d'extraction.
 |---|---|---|
 | Rôle | Chaîne MATLAB, base, dégradations, évaluation, mesures, enregistrements réels | Théorie, rédaction et mise en forme du rapport, vidéo, interface de paramétrage, revue et finition de tout le code |
 | Dossiers | `src/`, `eval/`, `experiences/`, `utils/`, `tests/`, `figures/`, `resultats/` | `rapport/`, `video/`, `interface/`, et relecture de tous les dossiers de code |
+| Fournit à l'autre | Figures PDF, fiches de résultats (`resultats/notes_resultats.md`) | Enregistrements en salle, brouhaha |
 
 Au-delà de la théorie, Laure a :
 
@@ -29,7 +30,6 @@ Au-delà de la théorie, Laure a :
 - **revu et retravaillé l'ensemble du code** (`src/`, `eval/`, `experiences/`, `utils/`, `interface/`) : code et commentaires raccourcis et harmonisés, chaque fonction testable isolément avec sa démo et son test (§8 du sujet), en vérifiant que les résultats de reconnaissance restent identiques ;
 - **conçu et développé l'interface de paramétrage** (B6) : présentation, lecture d'un morceau de la base, histogramme des δ ;
 - écrit le script de la figure Q2, le protocole des enregistrements en salle et la partie « conditions réelles » du rapport.
-| Fournit à l'autre | Figures PDF, fiches de résultats (`resultats/notes_resultats.md`) | Enregistrements en salle, brouhaha |
 
 Points fixes : mesures faites (mer. 18), **mer. 25 à 18 h (gel du code)**, **ven. 27 à 12 h (dépôt)**. Détail dans [PLAN.md](PLAN.md), section 5.
 

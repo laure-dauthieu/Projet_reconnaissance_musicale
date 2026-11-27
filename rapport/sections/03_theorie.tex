@@ -36,7 +36,7 @@ sifflantes. Ce n'est pas gênant ici : ce contenu a peu d'énergie, donc peu de 
 fragiles ; c'est aussi lui que le canal détruit en premier (haut-parleur, absorption de la
 salle, MP3 à bas débit), si bien qu'une empreinte basée dessus serait dans la référence mais
 pas dans la requête. Enfin, on a \num{5.5} fois moins d'échantillons, et la TFCT coûte environ
-7 fois moins cher à résolution temporelle égale.
+7 fois moins à résolution temporelle égale.
 
 \subsection{Transformée de Fourier à court terme et compromis temps-fréquence (Q2)}
 \label{sec-tfct}
@@ -122,7 +122,7 @@ paire dont un seul pic a bougé perd sa clé.
 
 \paragraph{Propriété (2) : un filtrage court ajoute un décalage qui ne dépend que de la
 fréquence.} Une convolution dans le temps devient un produit en fréquence,
-$Y(f) = H(f)\,X(f)$~\cite{coursFiltres}. Sur une trame finie, ce n'est vrai
+$Y(f) = \hhat(f)\,X(f)$~\cite{coursFiltres}. Sur une trame finie, ce n'est vrai
 qu'approximativement : si $y = \alpha\,(h * x)$ avec $h$ causal de longueur $L_h$, on montre
 (\cref{sec-demo-filtrage}) que
 \begin{equation}
@@ -131,7 +131,7 @@ qu'approximativement : si $y = \alpha\,(h * x)$ avec $h$ causal de longueur $L_h
   \hhat(f_k) = \sum_{l=0}^{L_h-1} h[l]\, e^{-j2\pi f_k l/\Fe},
   \label{eq-filtrage}
 \end{equation}
-où $\hhat(f_k)$ est $H(z)$ pris sur le cercle unité, en $z = e^{j2\pi f_k/\Fe}$, avec une
+où $\hhat(f_k)$ est la fonction de transfert $\sum_l h[l]\,z^{-l}$ prise sur le cercle unité, en $z = e^{j2\pi f_k/\Fe}$, avec une
 erreur relative $|\varepsilon|/|X_x|$ de l'ordre de $L_h/N$. Elle vient de ce que
 la fenêtre ne voit pas tout à fait le même morceau de $x$ pour chaque retard de $h$ ; elle
 reste petite parce que la fenêtre de Hann s'annule à ses bords (une fenêtre rectangulaire

@@ -26,7 +26,7 @@ et ses pics.
 \qty{8}{\kilo\hertz}, sur le signal d'origine, comme pour un vrai fichier (à
 \qty{8}{\kilo\hertz}, \qty{128}{\kilo\bit\per\second} serait presque sans perte). Le bruit, le
 passe-bande et la réverbération sont appliqués \emph{après}. Pour le bruit, c'est
-indispensable : la puissance de sortie d'un filtre est $P_Y = \int |H(f)|^2 S_{XX}(f)\,df$
+indispensable : la puissance de sortie d'un filtre de réponse $G(f)$ est $P_Y = \int |G(f)|^2 S_{XX}(f)\,df$
 \cite{coursAleatoires}, donc un bruit blanc ajouté à \qty{44.1}{\kilo\hertz} perdrait
 \qty{80}{\percent} de sa puissance dans le filtre anti-repliement, et le \RSB{} réel serait
 meilleur de
@@ -105,7 +105,7 @@ confond jamais deux morceaux : quand il se trompe, il répond « inconnu ».
 (\cref{fig-tbd-rsb}) : à \qty{0}{\decibel}, \qtylist{38.5;66.5;85.5}{\percent} pour 3, 5 et
 \qty{10}{\second}. Les deux effets viennent de~\eqref{eq-score-bon} : le score croît avec
 $\Tq$ alors que le seuil est fixe, comme un moyennage où le signal s'ajoute de façon
-cohérente et pas le bruit~\cite{coursAleatoires} ; et il varie comme $p^2$, donc baisse deux
+cohérente et pas le bruit~\cite{coursAleatoires} ; et il varie comme $p^2$, donc baisse, en relatif, deux
 fois plus vite que $p$.
 
 \paragraph{MP3, filtrage et réverbération.} Le MP3 ne gêne presque pas

@@ -23,7 +23,7 @@ trame $m$ de $y$ commence $r$ échantillons avant la trame $m-m_0$ de $x$ : en p
 chaque fois la trame de $x$ la plus proche, l'écart est d'au plus $H/2 = N/4$ échantillons,
 et~\eqref{eq-translation} n'est plus qu'approchée.
 
-\subsection{Propriété (2) : un filtrage court ajoute un biais \texorpdfstring{$g(k)$}{g(k)}}
+\subsection{Propriété (2) : un filtrage court ajoute un décalage \texorpdfstring{$g(k)$}{g(k)}}
 \label{sec-demo-filtrage}
 
 Soit $y = \alpha\,(h * x)$ avec $\alpha > 0$ et $h$ causal de longueur $L_h$. On prolonge
@@ -154,7 +154,7 @@ astérisque.
   $S[m,k]$, $\SdB[m,k]$ & spectrogramme (trame $m$, canal $k$), en décibels (2) \\
   $t_m = mH/\Fe$, $f_k = k\Fe/\Nfft$ & instant de la trame $m$, fréquence du canal $k$ \\
   $\Tw$, $\Delta f$, $\kw$ & résolution temporelle, résolution fréquentielle, constante de la fenêtre \\
-  $g(k)$ & biais introduit par le gain et le filtrage (3) \\
+  $g(k)$ & décalage introduit par le gain et le filtrage (3) \\
   $V$, $\mv$, $\kv$ & voisinage de $(2\mv+1)$ trames sur $(2\kv+1)$ canaux \\
   $\mu$, $\Delta g(V)$ & avance d'un pic sur ses voisins, variation de $g$ sur le voisinage (5) \\
   $\rho$ & densité de pics (pics/s) \\
