@@ -1,17 +1,12 @@
-%EVALUER_ENREGISTREMENTS  TBD et TFD sur les enregistrements au micro en salle.
-%   Prérequis : experiences/preparer_donnees.m (cache/index_base.mat) et les
-%   prises de experiences/enregistrer_salle.m dans data/enregistrements/.
+%EVALUER_ENREGISTREMENTS  TBD et TFD sur les prises faites au micro en salle.
+%   À lancer après enregistrer_salle.
 %
-%   Chaque prise micro_<id>_<distance>.wav est une requête : prétraitement,
-%   identification avec l'index des 100 morceaux et le seuil retenu P.s_thr.
-%   Requête positive si le morceau est dans la base, négative sinon.
-%   On évalue les 5 et 10 premières secondes de la prise (Tq = 5 s comme dans
-%   la campagne, 10 s comme sur la figure du bruit blanc), puis la prise
-%   entière (environ 13 s). On note aussi si le meilleur candidat est le bon
-%   morceau, même quand son score reste sous le seuil.
+%   Chaque prise est identifiée sur ses 5 premières secondes, ses 10 premières,
+%   puis en entier. On note aussi si le meilleur candidat était le bon, même
+%   quand il reste sous le seuil.
 %
-%   Produit : resultats/enregistrements.csv (une ligne par prise)
-%             resultats/enregistrements_synthese.csv (TBD, TFD par distance et Tq)
+%   Résultats : resultats/enregistrements.csv (une ligne par prise) et
+%   resultats/enregistrements_synthese.csv (par distance et par durée).
 
 clear;
 racine = fileparts(fileparts(mfilename('fullpath')));

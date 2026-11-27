@@ -1,13 +1,10 @@
 %PASSAGE_ECHELLE  Temps de requête et taille de l'index selon le nombre de morceaux.
-%   Prérequis : experiences/preparer_donnees.m.
+%   À lancer après preparer_donnees.m.
 %
-%   On indexe 10, 25, 50, 100, 200 puis 500 morceaux : les 100 morceaux de la
-%   base, complétés par d'autres morceaux de fma_small (ni dans la base, ni
-%   dans les morceaux hors base). Pour chaque taille, on mesure le temps de
-%   construction, la taille de l'index et le temps médian de 50 requêtes de
-%   5 s (extraits non dégradés de morceaux indexés).
+%   On indexe 10, 25, 50, 100, 200 puis 500 morceaux (la base, complétée par
+%   d'autres morceaux de fma_small) et on chronomètre 50 requêtes de 5 s.
 %
-%   Produit : resultats/passage_echelle.csv, figures/temps_et_taille_index (.pdf, .png)
+%   Résultats : resultats/passage_echelle.csv, figures/temps_et_taille_index
 
 clear; close all;
 racine = fileparts(fileparts(mfilename('fullpath')));

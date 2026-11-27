@@ -1,9 +1,6 @@
-%FIGURES_CAMPAGNE  Figures du sujet §7 à partir des résultats de la campagne.
-%   Prérequis : experiences/campagne_evaluation.m (resultats/campagne.mat).
-%   Séparé de la campagne pour pouvoir retoucher les figures sans tout relancer.
-%
-%   Produit : figures/tbd_en_fonction_du_rsb, tbd_en_fonction_du_debit_mp3, courbe_tbd_tfd,
-%            histogrammes_scores (.pdf et .png)
+%FIGURES_CAMPAGNE  Les figures de la campagne d'évaluation.
+%   À part de campagne_evaluation.m pour pouvoir retoucher les figures sans
+%   tout recalculer.
 
 racine = fileparts(fileparts(mfilename('fullpath')));
 addpath(racine, fullfile(racine, 'utils'), fullfile(racine, 'eval'));
@@ -103,11 +100,9 @@ for c = cs
     sPos = [sPos; r.score(r.id_vrai > 0)]; %#ok<AGROW>
     sNeg = [sNeg; r.score(r.id_vrai == 0)]; %#ok<AGROW>
 end
-% Les scores sont entiers : des classes log quelconques contiennent tantôt
-% 1, tantôt 2 entiers, d'où de fausses pointes. Les bords sont donc placés
-% sur des demi-entiers, et chaque effectif est ramené à une classe de largeur
-% log nominale (ce que donnerait un score continu).
-% (a) vue d'ensemble en log ; (b) zoom linéaire, classes de 1, autour du seuil.
+% Les scores sont entiers : avec des classes log quelconques, certaines
+% contiennent 1 entier et d'autres 2, ce qui fait de fausses pointes. On met
+% donc les bords sur des demi-entiers et on corrige par la largeur de chaque classe.
 fig = nouvelle_figure(17, 7.5);
 tl = tiledlayout(fig, 1, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 leg = {sprintf('négatives (%d requêtes)', numel(sNeg)), sprintf('positives (%d requêtes)', numel(sPos))};

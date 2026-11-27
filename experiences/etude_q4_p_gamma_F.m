@@ -1,19 +1,13 @@
-%ETUDE_Q4_P_GAMMA_F  Q4 (p, tableau pic/paire, γf) et choix de F.
-%   Prérequis : experiences/preparer_donnees.m (cache/).
+%ETUDE_Q4_P_GAMMA_F  Q4 : survie des pics p, effet de γf, et choix de F.
+%   À lancer après preparer_donnees.m.
 %
-%   1. p mesuré sur 100 extraits de 8 s (un par morceau de la base) pour un
-%      bruit blanc à 10 dB (ajouté à 8 kHz) et un MP3 à 64 kbit/s (appliqué au
-%      signal d'origine, retard du codeur retiré). Extraits alignés : p est la
-%      proportion de pics propres retrouvés à la même position (m, k).
-%      On mesure aussi p par bande (pour Q6) et la survie des clés p_cle,
-%      à comparer à p² (une clé survit si ses deux pics survivent).
-%   2. Tableau « 1 pic / 1 paire » du sujet avec nos valeurs.
-%   3. γf = 1, 2, 4, 8 : M, appariements parasites attendus nq Nu / M,
-%      TBD et TFD mesurés (bruit blanc 10 et 0 dB, Tq = 5 s, seuil recalibré).
-%   4. F = 5, 10, 15 : TBD, TFD et taille de l'index (mêmes conditions).
+%   1. p pour un bruit blanc à 10 dB et un MP3 à 64 kbit/s (100 extraits de 8 s),
+%      p par bande, et survie des clés comparée à p².
+%   2. Le tableau « 1 pic / 1 paire » du sujet avec nos chiffres.
+%   3. γf = 1, 2, 4, 8 : TBD, TFD et appariements parasites attendus.
+%   4. F = 5, 10, 15 : TBD, TFD et taille de l'index.
 %
-%   Produit : resultats/q4_p.csv, q4_pic_paire.csv, q4_gamma.csv, q4_F.csv,
-%             figures/p_par_bande (.pdf, .png)
+%   Résultats : resultats/q4_*.csv, figures/p_par_bande
 
 clear; close all;
 racine = fileparts(fileparts(mfilename('fullpath')));

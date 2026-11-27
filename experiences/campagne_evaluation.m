@@ -1,27 +1,16 @@
-%CAMPAGNE_EVALUATION  TBD et TFD pour toutes les dégradations simulées (sujet §7).
-%   Prérequis : experiences/preparer_donnees.m (cache/base.mat, cache/index_base.mat).
+%CAMPAGNE_EVALUATION  TBD et TFD pour toutes les dégradations du sujet.
+%   À lancer après preparer_donnees.m.
 %
-%   Requêtes :
-%     - 2 extraits par morceau de la base, à des instants tirés au hasard :
-%       200 requêtes positives (environ 25 par genre, pour Q6) ;
-%     - 1 extrait par morceau hors base : 100 requêtes négatives, coupées en
-%       deux moitiés. 50 servent à fixer le seuil (calibration), les 50 autres
-%       à mesurer le TFD.
-%   Un même extrait sert à toutes les conditions : seule la dégradation change.
+%   Requêtes : 2 extraits par morceau de la base (200 positives) et 1 par
+%   morceau hors base (100 négatives : 50 pour fixer le seuil, 50 pour
+%   mesurer le TFD). On garde les mêmes extraits pour toutes les dégradations.
 %
-%   Où s'applique chaque dégradation :
-%     - MP3 : AVANT le passage à 8 kHz, sur le signal d'origine (44,1 kHz),
-%       comme pour un vrai fichier. À 8 kHz, même 32 kbit/s serait presque
-%       sans perte et la comparaison entre débits n'aurait pas de sens ;
-%     - bruit (blanc, brouhaha), passe-bande, réverbération : APRÈS le passage
-%       à 8 kHz. Un bruit blanc ajouté à 44,1 kHz s'étale jusqu'à 22 kHz ; le
-%       passage à 8 kHz en retirerait environ 80 % (10 log10(22,05/4) = 7,4 dB),
-%       et le RSB réel serait meilleur que le RSB annoncé.
+%   Le MP3 est appliqué AVANT le passage à 8 kHz, comme sur un vrai fichier.
+%   Le reste (bruit, passe-bande, réverbération) est appliqué APRÈS : un bruit
+%   blanc ajouté à 44,1 kHz serait coupé à ~80 % par le passage à 8 kHz.
 %
-%   Produit :
-%     resultats/synthese.csv       TBD, TFD, confusions, non-détections par condition
-%     resultats/campagne.mat       scores de toutes les requêtes
-%     figures/ (via figures_campagne.m)
+%   Résultats : resultats/synthese.csv, resultats/campagne.mat, puis les
+%   figures (figures_campagne.m).
 
 clear; close all;
 racine = fileparts(fileparts(mfilename('fullpath')));

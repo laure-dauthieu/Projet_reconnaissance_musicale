@@ -40,7 +40,7 @@ pics   = detection_pics(SdB, P)                  % [m, k], une ligne par pic
 E      = generer_empreintes(pics, P)             % [cle, m1], une ligne par paire
 INDEX  = construire_index(fichiers, P)           % .cle .id .m1 triés par clé, .noms
 R      = identifier(x, INDEX, P)                 % .id (0 = inconnu), .score, .delta,
-                                                 % .scores, .votes (paires qui ont voté)
+                                                 % .scores, .app (appariements [id, δ, m_req, m_réf])
 ```
 
 Évaluation :

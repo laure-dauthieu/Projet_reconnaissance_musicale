@@ -1,21 +1,18 @@
 function INDEX = construire_index(morceaux, P, noms)
-%CONSTRUIRE_INDEX  Étape 5a : index inversé, clé -> (morceau, instant m1).
+%CONSTRUIRE_INDEX  Étape 5a : index inversé  clé -> (morceau, instant m1).
 %   INDEX = construire_index(morceaux, P, noms)
-%   INDEX = construire_index(morceaux)   P = parametres(), noms = chemins
-%   construire_index()                   démo sur 3 morceaux synthétiques
+%   construire_index()                            petite démo
 %
-%   morceaux : chemins de fichiers audio, ou signaux déjà prétraités.
+%   morceaux : liste de fichiers audio, ou de signaux déjà prétraités.
 %
-%   INDEX.cle, .id, .m1     entrées triées par clé (plus rapide qu'un containers.Map)
-%   INDEX.ucle, .debut, .nb chaque clé distincte, sa 1re entrée et son nombre
-%                           d'entrées : on lit ainsi TOUTES les entrées d'une clé
-%   INDEX.noms, .nTrames, .P
+%   Plutôt qu'un containers.Map (lent), on trie toutes les entrées par clé :
+%     INDEX.cle, .id, .m1     les entrées, triées par clé
+%     INDEX.ucle              les clés distinctes
+%     INDEX.debut, .nb        où commence chaque clé et combien elle a d'entrées
+%   (ismember ne renvoie qu'une entrée par clé, alors qu'il nous les faut toutes.)
 
-if nargin == 0
-    INDEX = demo();
-    return;
-end
-if nargin < 2 || isempty(P), P = parametres_par_defaut(); end
+if nargin == 0, INDEX = demo(); return; end
+if nargin < 2 || isempty(P), P = params_defaut(); end
 
 nM = numel(morceaux);
 if nargin < 3
@@ -32,19 +29,16 @@ end
 blocs = cell(nM, 1);
 nTrames = zeros(nM, 1);
 for i = 1:nM
-    if ischar(morceaux{i}) || isstring(morceaux{i})
-        x = pretraitement(morceaux{i}, P);
-    else
-        x = morceaux{i};
+    x = morceaux{i};
+    if ischar(x) || isstring(x)
+        x = pretraitement(x, P);
     end
     [E, ~, SdB] = empreintes_signal(x, P);
     nTrames(i) = size(SdB, 2);
-    blocs{i} = [E, i * ones(size(E, 1), 1)];
+    blocs{i} = [E, i * ones(size(E, 1), 1)];     % [cle, m1, id]
 end
 
-T = vertcat(blocs{:});                 % [cle, m1, id]
-T = sortrows(T, 1);
-
+T = sortrows(vertcat(blocs{:}), 1);
 INDEX.cle = uint32(T(:, 1));
 INDEX.m1  = uint32(T(:, 2));
 INDEX.id  = uint32(T(:, 3));
@@ -54,23 +48,19 @@ INDEX.nb = diff([INDEX.debut; numel(INDEX.cle) + 1]);
 
 INDEX.noms = noms(:);
 INDEX.nTrames = nTrames;
-INDEX.P = P;
+INDEX.P = P;                  % pour identifier ensuite avec les mêmes réglages
 end
 
 function INDEX = demo()
-% Démo : index de 3 morceaux synthétiques de 30 s.
-P = parametres_par_defaut();
+P = params_defaut();
 morceaux = arrayfun(@(g) morceau_synthetique(30, P.Fe, g), 1:3, 'UniformOutput', false);
-tic;
 INDEX = construire_index(morceaux, P, {'morceau A', 'morceau B', 'morceau C'});
-fprintf(['construire_index : %d morceaux, %d entrées, %d clés distinctes, ' ...
-    'construit en %.2f s.\n'], numel(morceaux), numel(INDEX.cle), numel(INDEX.ucle), toc);
-fprintf('  entrées par morceau : %s ; entrées par clé : au plus %d.\n', ...
-    mat2str(accumarray(double(INDEX.id), 1)'), max(INDEX.nb));
+fprintf('construire_index : 3 morceaux, %d entrées, %d clés distinctes\n', ...
+    numel(INDEX.cle), numel(INDEX.ucle));
 end
 
-function P = parametres_par_defaut()
-% Ajoute le projet au chemin MATLAB et renvoie les paramètres de départ.
+function P = params_defaut()
+% Pour lancer la fonction seule : on ajoute le projet au chemin.
 racine = fileparts(fileparts(mfilename('fullpath')));
 addpath(racine, fullfile(racine, 'src'), fullfile(racine, 'utils'));
 P = parametres();

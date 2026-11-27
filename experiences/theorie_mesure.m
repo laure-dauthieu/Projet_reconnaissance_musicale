@@ -1,22 +1,16 @@
 %THEORIE_MESURE  Score prévu par la théorie contre score mesuré, selon le RSB.
-%   Prérequis : experiences/preparer_donnees.m (cache/).
+%   À lancer après preparer_donnees.m.
 %
-%   Le sujet prévoit, pour le bon morceau, s ≈ (nombre de clés de la requête) x p²
-%   (s ≈ F ρ Tq p²) : une clé est retrouvée si ses deux pics survivent. On
-%   mesure p, on en déduit le score prévu, et on le compare :
-%     - au score mesuré du bon morceau (médiane sur 200 requêtes) ;
-%     - au seuil s_thr : la théorie prévoit l'échec quand le score prévu passe
-%       sous s_thr, c'est-à-dire au RSB où le TBD doit tomber vers 50 %.
+%   Une clé est retrouvée si ses deux pics survivent, donc on s'attend à
+%   s ≈ (nombre de clés) x p². On mesure p, on en déduit le score prévu et
+%   on le compare au score mesuré et au seuil (là où ça doit casser).
 %
-%   Deux p sont mesurés :
-%     p_bruit : extrait aligné, seul le bruit déplace des pics ;
-%     p_eff   : extrait pris à un instant quelconque, comparé aux pics du
-%               morceau de référence. S'y ajoute l'effet de la grille de trames
-%               (propriété (1) seulement approchée) : c'est le p qui compte.
-%   Requêtes : bruit blanc ajouté à 8 kHz, RSB de 20 à -10 dB, Tq = 3, 5, 10 s.
+%   Deux façons de mesurer p :
+%     p_bruit : extrait bien aligné, seul le bruit déplace les pics ;
+%     p_eff   : extrait pris n'importe où, comparé au morceau d'origine :
+%               s'ajoute le décalage par rapport aux trames. C'est celui qui compte.
 %
-%   Produit : resultats/theorie_mesure.csv, resultats/theorie_mesure_rupture.csv,
-%             figures/theorie_mesure (.pdf, .png)
+%   Résultats : resultats/theorie_mesure*.csv, figures/theorie_mesure
 
 clear; close all;
 racine = fileparts(fileparts(mfilename('fullpath')));

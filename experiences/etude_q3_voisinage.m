@@ -1,16 +1,12 @@
-%ETUDE_Q3_VOISINAGE  Q3 : densité ρ et survie p en fonction du voisinage.
-%   Prérequis : experiences/preparer_donnees.m (cache/signaux_base.mat).
+%ETUDE_Q3_VOISINAGE  Q3 : nombre de pics ρ et survie p selon la taille du voisinage.
+%   À lancer après preparer_donnees.m.
 %
-%   Pour chaque voisinage ±dm trames x ±dk canaux, sans quota de pics
-%   (P.rho = Inf : seuls le voisinage et le seuil local décident), on mesure
-%   sur 100 extraits de 8 s (un par morceau de la base) :
-%     ρ = nombre de pics par seconde sur l'extrait propre ;
-%     p = proportion de ces pics retrouvés à la même position après ajout
-%         d'un bruit blanc à 10 dB (ajouté à 8 kHz, extrait aligné).
-%   Le critère ρ p² est proportionnel au nombre de clés correctes retrouvées
-%   (s ≈ F ρ Tq p²). On mesure aussi le réglage retenu, avec quota.
+%   Pour chaque voisinage (sans quota de pics), sur 100 extraits de 8 s :
+%     ρ = pics par seconde ;
+%     p = part de ces pics qu'on retrouve au même endroit avec un bruit à 10 dB.
+%   On regarde ρ p², qui suit le nombre de bonnes clés (s ≈ F ρ Tq p²).
 %
-%   Produit : resultats/q3_voisinage.csv, figures/p_en_fonction_de_rho (.pdf, .png)
+%   Résultats : resultats/q3_voisinage.csv, figures/p_en_fonction_de_rho
 
 clear; close all;
 racine = fileparts(fileparts(mfilename('fullpath')));

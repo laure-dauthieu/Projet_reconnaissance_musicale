@@ -4,8 +4,8 @@ function [y, t0] = extraire_requete(x, Fe0, Tq, rs)
 %   [y, t0] = extraire_requete(x, Fe0, Tq, rs)   rs : RandStream, pour rejouer le tirage
 %
 %   y : extrait mono à Fe0 ; t0 : son début dans le morceau (s).
-%   Le début est tiré en échantillons, donc en général pas sur la grille des
-%   trames : c'est le cas réel (propriété (1) seulement approchée).
+%   Le début est tiré à l'échantillon près : il ne tombe donc pas pile sur
+%   une trame, comme dans la réalité.
 
 if nargin < 4, rs = RandStream.getGlobalStream; end
 if size(x, 2) > 1, x = mean(x, 2); end

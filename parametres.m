@@ -1,9 +1,9 @@
 function P = parametres(varargin)
-%PARAMETRES  Tous les réglages de la chaîne.
-%   P = parametres()                     valeurs de départ du sujet (§8)
-%   P = parametres('F', 15, 'Tq', 5)     en change certaines ; H, K, M... sont recalculés
+%PARAMETRES  Tous les réglages de la chaîne, au même endroit.
+%   P = parametres()                     valeurs par défaut
+%   P = parametres('F', 15, 'Tq', 5)     on en change certaines (H, K, M... suivent)
 %
-%   Justification de chaque valeur : resultats/parametres_finaux.md.
+%   Pourquoi ces valeurs : voir resultats/parametres_finaux.md.
 
 % Étape 1 : prétraitement
 P.Fe = 8000;            % Hz, bande utile 0-4 kHz (Q1)
@@ -34,8 +34,8 @@ P.s_thr = 35;           % 1,5 x le plus fort score négatif de calibration (23),
 % Requêtes
 P.Tq = 8;               % durée d'une requête (s)
 
-% ffmpeg (pour le MP3) : MATLAB lancé depuis le Dock du Mac ne voit pas le PATH,
-% d'où les chemins Homebrew essayés en premier.
+% ffmpeg (pour le MP3). Lancé depuis le Dock, MATLAB ne voit pas le PATH du
+% terminal sur Mac : on essaie d'abord les chemins de Homebrew.
 if isfile('/opt/homebrew/bin/ffmpeg')
     P.ffmpeg = '/opt/homebrew/bin/ffmpeg';
 elseif isfile('/usr/local/bin/ffmpeg')
@@ -44,7 +44,7 @@ else
     P.ffmpeg = 'ffmpeg';
 end
 
-% Valeurs passées en argument
+% Valeurs données en argument (par paires nom, valeur)
 if mod(numel(varargin), 2) ~= 0
     error('parametres:arguments', 'Arguments attendus par paires : nom, valeur.');
 end
@@ -56,7 +56,7 @@ for i = 1:2:numel(varargin)
     P.(nom) = varargin{i+1};
 end
 
-% Grandeurs dérivées (calculées, ne pas les régler à la main)
+% Grandeurs qui se déduisent des autres (à ne pas régler à la main)
 P.H    = P.N/2;                         % avance entre trames
 P.Nfft = P.N;
 P.K    = P.Nfft/2 + 1;                  % canaux (513)

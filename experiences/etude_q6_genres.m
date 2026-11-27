@@ -1,16 +1,12 @@
 %ETUDE_Q6_GENRES  Q6 : taux de bonne détection par genre musical.
-%   Prérequis : experiences/campagne_evaluation.m (resultats/campagne.mat)
-%               et experiences/preparer_donnees.m (cache/).
+%   À lancer après campagne_evaluation.m.
 %
-%   À partir des requêtes de la campagne (25 requêtes positives par genre en
-%   moyenne), on calcule le TBD de chaque genre pour quelques conditions
-%   difficiles, au seuil retenu. Pour expliquer les écarts, on mesure aussi
-%   par genre :
-%     - le score médian du bon morceau sans dégradation (Tq = 5 s) ;
-%     - la densité de pics « brute » ρ_brut (sans quota) des morceaux de la
-%       base : elle mesure combien la musique offre de maxima nets.
+%   On reprend les requêtes de la campagne (~25 par genre) et on calcule le
+%   TBD de chaque genre dans quelques conditions difficiles. Pour comprendre
+%   les écarts, on regarde aussi par genre le score médian sans bruit, le
+%   nombre de pics sans quota, et la part d'énergie dans les aigus.
 %
-%   Produit : resultats/q6_genres.csv, figures/tbd_par_genre (.pdf, .png)
+%   Résultats : resultats/q6_genres.csv, figures/tbd_par_genre
 
 clear; close all;
 racine = fileparts(fileparts(mfilename('fullpath')));

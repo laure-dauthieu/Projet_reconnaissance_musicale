@@ -1,11 +1,11 @@
 function yb = ajouter_bruit(y, RSB_dB, bruit, rs)
-%AJOUTER_BRUIT  Ajoute un bruit à un RSB donné (terme b(t) du modèle (1)).
+%AJOUTER_BRUIT  Ajoute un bruit à y avec le RSB demandé.
 %   yb = ajouter_bruit(y, RSB_dB)          bruit blanc
-%   yb = ajouter_bruit(y, RSB_dB, b)       bruit réel b (brouhaha), segment pris au hasard
-%   yb = ajouter_bruit(..., rs)            rs : RandStream, pour rejouer le tirage
+%   yb = ajouter_bruit(y, RSB_dB, b)       bruit enregistré b (brouhaha), morceau pris au hasard
+%   yb = ajouter_bruit(..., rs)            rs : RandStream, pour refaire le même tirage
 %
-%   Px est mesuré sur l'extrait y, pas sur le morceau entier (équation (8)).
-%   À appliquer au signal à 8 kHz : à 44,1 kHz, le rééchantillonnage retirerait
+%   La puissance du signal est mesurée sur l'extrait lui-même.
+%   À utiliser sur le signal à 8 kHz : à 44,1 kHz, le passage à 8 kHz enlèverait
 %   ~80 % du bruit blanc et le vrai RSB serait ~7 dB meilleur que prévu.
 
 if nargin < 3 || isempty(bruit), bruit = 'blanc'; end

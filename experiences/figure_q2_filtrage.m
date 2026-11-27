@@ -1,22 +1,12 @@
-%FIGURE_Q2_FILTRAGE  Q2 : un filtrage ajoute un biais g(k) qui ne dépend pas de la trame.
-%   Prérequis : experiences/preparer_donnees.m (cache/signaux_base.mat).
+%FIGURE_Q2_FILTRAGE  Q2 : un filtre court ajoute le même décalage g(k) à chaque trame.
+%   À lancer après preparer_donnees.m.
 %
-%   Propriété (2) du sujet : si y = h * x avec h court devant la fenêtre
-%   (Lh << N), alors S_y,dB[m,k] ≈ S_x,dB[m,k] + g(k), avec
-%   g(k) = 20 log10 |ĥ(f_k)| indépendant de la trame m.
+%   Si y = h * x avec h court devant la fenêtre, S_y,dB − S_x,dB ≈ g(k) =
+%   20 log10 |ĥ(f_k)|, quelle que soit la trame. On le vérifie sur 10 s de musique :
+%     - passe-bande 300–3400 Hz (h dure quelques ms) : les courbes se superposent ;
+%     - réverbération T60 = 1 s (h plus longue que la fenêtre) : ça ne marche plus.
 %
-%   On filtre un extrait de 10 s :
-%     (a) par le passe-bande 300–3400 Hz (Butterworth d'ordre 4, causal) :
-%         réponse impulsionnelle de quelques millisecondes, Lh << N = 1024 ;
-%     (b) par une réverbération de T60 = 1 s : Lh = 8000 échantillons > N,
-%         hypothèse violée (« limite de (3) » du sujet).
-%   On trace S_y,dB − S_x,dB en fonction de la fréquence pour 5 trames, et
-%   20 log10 |ĥ(f_k)|. Si la propriété tient, les 5 courbes se superposent et
-%   suivent |ĥ|. On mesure aussi la dispersion entre trames (écart-type sur m)
-%   dans la bande 400–3000 Hz.
-%
-%   Produit : figures/difference_spectres_passe_bande (.pdf, .png),
-%             resultats/q2_filtrage.csv
+%   Résultats : figures/difference_spectres_passe_bande, resultats/q2_filtrage.csv
 
 clear; close all;
 racine = fileparts(fileparts(mfilename('fullpath')));

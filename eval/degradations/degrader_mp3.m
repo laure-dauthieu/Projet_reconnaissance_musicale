@@ -1,11 +1,11 @@
 function ym = degrader_mp3(y, Fe0, debit_kbps, P)
-%DEGRADER_MP3  Code puis décode y en MP3 à debit_kbps (avec ffmpeg, P.ffmpeg).
+%DEGRADER_MP3  Code puis décode y en MP3 à debit_kbps.
 %   ym = degrader_mp3(y, Fe0, debit_kbps, P)
 %
-%   audiowrite ne sait pas écrire de MP3, d'où le passage par ffmpeg.
-%   Le codeur retarde le signal d'environ 1000 échantillons : on mesure ce
-%   retard par intercorrélation et on le retire, pour pouvoir comparer les pics
-%   de y et ym (mesure de p). ym a la même longueur que y.
+%   audiowrite ne sait pas écrire de MP3 : on passe par ffmpeg (P.ffmpeg).
+%   Le codeur retarde le signal d'environ 1000 échantillons. On retrouve ce
+%   retard par intercorrélation et on l'enlève, pour pouvoir comparer les pics
+%   avant/après. ym a la même longueur que y.
 
 y = y(:);
 echelle = max(1, max(abs(y)) / 0.99);      % évite l'écrêtage dans audiowrite
